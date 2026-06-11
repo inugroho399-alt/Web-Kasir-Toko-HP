@@ -1,0 +1,176 @@
+ :root {
+  --bg: #0f0f1a;
+  --card: #1a1a2e;
+  --border: #2a2a4a;
+  --accent: #7c3aed;
+  --accent2: #06b6d4;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+#kasir-app {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+}
+
+#kasir-app h1 {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: var(--accent2);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.alamat { 
+  color: var(--muted); 
+  font-size: 0.8rem; 
+  text-align: center; 
+  margin-bottom: 28px; 
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 0 40px rgba(124,58,237,0.15);
+}
+
+.section-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+}
+
+label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 14px;
+}
+
+input:focus { border-color: var(--accent); }
+input:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+
+button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 6px;
+}
+
+button:hover { background: #6d28d9; }
+button:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btn-secondary:hover { 
+  border-color: var(--accent2); 
+  color: var(--accent2); 
+  background: transparent; 
+}
+
+.hidden { display: none; }
+
+.struk-box {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 18px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 2;
+  margin-bottom: 16px;
+}
+
+.struk-row { 
+  display: flex; 
+  justify-content: space-between; 
+  border-bottom: 1px dashed var(--border); 
+  padding: 3px 0; 
+}
+
+.struk-row:last-child { border-bottom: none; }
+.struk-row .key { color: var(--muted); }
+.struk-row .val { color: var(--text); }
+.struk-row.diskon .val { color: var(--warning); }
+.struk-row.total .val { color: var(--success); font-weight: 700; }
+.struk-row.kembalian .val { color: var(--accent2); font-weight: 700; }
+
+.divider { border: none; border-top: 1px dashed var(--border); margin: 10px 0; }
+
+.aksi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+
+.total-preview {
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: rgba(124,58,237,0.08);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.total-preview .label { color: var(--muted); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; }
+.total-preview .amount { color: var(--success); font-family: 'Space Mono', monospace; font-size: 1.1rem; font-weight: 700; }
+
+.step-indicator { display: flex; gap: 8px; margin-bottom: 20px; }
+.step { flex: 1; height: 3px; border-radius: 2px; background: var(--border); transition: background 0.3s; }
+.step.active { background: var(--accent2); }
+
+.error-msg { color: #f87171; font-size: 0.78rem; margin-top: -10px; margin-bottom: 10px; }

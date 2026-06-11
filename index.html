@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir Zhido Laris</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="kasir-app">
+    <h1>⟨ ZHIDO LARIS ⟩</h1>
+    <p class="alamat">TOKO HP &amp; AKSESORIS · JL. BAHAGIA SELALU 13</p>
+
+    <div class="card" id="main-card">
+      <div class="step-indicator">
+        <div class="step active" id="step1"></div>
+        <div class="step" id="step2"></div>
+        <div class="step" id="step3"></div>
+      </div>
+
+      <div id="form-input">
+        <div class="section-title">Data Pembeli</div>
+        <div class="grid-2">
+          <div>
+            <label>ID Pembeli</label>
+            <input type="text" id="idPembeli" placeholder="cth: P001" />
+          </div>
+          <div>
+            <label>Nama Pembeli</label>
+            <input type="text" id="namaPembeli" placeholder="cth: Budi" />
+          </div>
+        </div>
+
+        <div class="section-title">Data Barang</div>
+        <div class="grid-2">
+          <div>
+            <label>ID Barang</label>
+            <input type="text" id="idBarang" placeholder="cth: B001" />
+          </div>
+          <div>
+            <label>Nama Barang</label>
+            <input type="text" id="namaBarang" placeholder="cth: Samsung A15" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Harga Satuan (Rp)</label>
+            <input type="number" id="hargaSatuan" placeholder="cth: 2000000" />
+          </div>
+          <div>
+            <label>Jumlah Beli</label>
+            <input type="number" id="jumlahBeli" placeholder="cth: 2" />
+          </div>
+        </div>
+        <div id="err-input" class="error-msg hidden"></div>
+        <button onclick="hitungTotal()">HITUNG TOTAL ▶</button>
+      </div>
+
+      <div id="form-bayar" class="hidden">
+        <div class="section-title">Ringkasan Belanja</div>
+        <div class="struk-box" id="ringkasan"></div>
+
+        <div class="total-preview">
+          <span class="label">Total Bayar</span>
+          <span class="amount" id="total-preview-val">—</span>
+        </div>
+
+        <div class="section-title">Pembayaran</div>
+        <label>Uang Konsumen (Rp)</label>
+        <input type="number" id="uangKonsumen" placeholder="cth: 5000000" />
+        <div id="err-bayar" class="error-msg hidden"></div>
+        <button onclick="prosesBayar()">BAYAR ✓</button>
+        <button class="btn-secondary" onclick="kembaliEdit()" style="margin-top:8px">↩ Edit Data</button>
+      </div>
+
+      <div id="form-struk" class="hidden">
+        <div class="section-title" style="margin-bottom:14px">Struk Belanja</div>
+        <div class="struk-box" id="struk"></div>
+        <div class="aksi-row">
+          <button class="btn-secondary" onclick="inputLagi()">↩ Input Lagi</button>
+          <button class="btn-secondary" onclick="selesai()">✓ Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
